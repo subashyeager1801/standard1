@@ -1,0 +1,1057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard 1 — Project Center | Coimbatore</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:    #0d0d0d;
+  --bg:     #f8f5f0;
+  --cream:  #eee9e0;
+  --gold:   #c9920a;
+  --gold2:  #f0b429;
+  --deep:   #1a1200;
+  --white:  #ffffff;
+  --muted:  rgba(13,13,13,0.5);
+  --border: rgba(13,13,13,0.1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 3rem; height: 68px;
+  background: rgba(248,245,240,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  transition: all 0.3s;
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+}
+.nav-logo-mark {
+  width: 38px; height: 38px; border-radius: 10px;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: 900; font-size: 1.15rem; color: var(--white);
+  letter-spacing: -1px;
+}
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--ink);
+  line-height: 1.1;
+}
+.nav-logo-sub {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.68rem; font-weight: 500; color: var(--gold);
+  letter-spacing: 0.1em; text-transform: uppercase;
+}
+.nav-links {
+  display: flex; gap: 2rem; list-style: none;
+}
+.nav-links a {
+  font-size: 0.875rem; font-weight: 500; color: var(--ink);
+  text-decoration: none; letter-spacing: 0.01em;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--white);
+  border: none; padding: 0.6rem 1.4rem; border-radius: 8px;
+  font-size: 0.875rem; font-weight: 600; cursor: pointer;
+  font-family: 'Outfit', sans-serif; transition: all 0.2s;
+}
+.nav-cta:hover { background: var(--deep); transform: translateY(-1px); }
+.hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; }
+.hamburger span { display: block; width: 24px; height: 2px; background: var(--ink); border-radius: 2px; transition: all 0.3s; }
+
+/* ── HERO ── */
+#home {
+  min-height: 100vh;
+  padding-top: 68px;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 70% 50%, rgba(201,146,10,0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,146,10,0.05) 0%, transparent 60%);
+}
+.hero-dots {
+  position: absolute; right: 0; top: 68px;
+  width: 50%; height: 100%; z-index: 0;
+  background-image: radial-gradient(circle, rgba(201,146,10,0.15) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  mask-image: radial-gradient(ellipse 80% 80% at 80% 50%, black, transparent);
+}
+.hero-left {
+  padding: 5rem 3rem 5rem 5rem;
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column; justify-content: center;
+  animation: slideUp 0.9s ease both;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,146,10,0.1); border: 1px solid rgba(201,146,10,0.25);
+  padding: 0.4rem 1rem; border-radius: 999px;
+  font-size: 0.75rem; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 1.75rem; width: fit-content;
+}
+.hero-tag::before { content: '◆'; font-size: 0.5rem; }
+h1.hero-h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 5rem);
+  font-weight: 900; line-height: 1.0;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.5rem;
+}
+h1.hero-h1 em {
+  font-style: italic; font-weight: 700;
+  color: var(--gold);
+  position: relative;
+}
+h1.hero-h1 em::after {
+  content: '';
+  position: absolute; bottom: 4px; left: 0; right: 0;
+  height: 3px; background: var(--gold2); border-radius: 2px;
+  opacity: 0.4;
+}
+.hero-desc {
+  font-size: 1.05rem; line-height: 1.75;
+  color: var(--muted); max-width: 460px; margin-bottom: 2.5rem;
+}
+.hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+.btn-gold {
+  background: var(--gold); color: var(--white);
+  padding: 0.85rem 2rem; border-radius: 10px;
+  font-size: 0.95rem; font-weight: 600; text-decoration: none;
+  transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  border: none; cursor: pointer; font-family: 'Outfit', sans-serif;
+}
+.btn-gold:hover { background: var(--deep); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,146,10,0.3); }
+.btn-ghost {
+  background: transparent; color: var(--ink);
+  padding: 0.85rem 2rem; border-radius: 10px;
+  font-size: 0.95rem; font-weight: 500; text-decoration: none;
+  transition: all 0.2s; border: 1.5px solid var(--border);
+  display: inline-flex; align-items: center; gap: 0.5rem;
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+.hero-stats {
+  display: flex; gap: 2.5rem;
+  padding-top: 2rem; border-top: 1px solid var(--border);
+}
+.stat-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem; font-weight: 900; color: var(--gold); line-height: 1;
+}
+.stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 2px; font-weight: 500; }
+
+.hero-right {
+  position: relative; z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  padding: 3rem 3rem 3rem 1rem;
+  animation: slideUp 0.9s 0.15s ease both;
+}
+.hero-card-stack { position: relative; width: 100%; max-width: 360px; }
+.hero-card-back {
+  position: absolute; top: 20px; left: 20px; right: -20px; bottom: -20px;
+  background: rgba(201,146,10,0.12); border-radius: 20px;
+  border: 1px solid rgba(201,146,10,0.2);
+}
+.hero-card {
+  background: var(--white); border-radius: 20px;
+  padding: 2rem; position: relative;
+  box-shadow: 0 20px 60px rgba(13,13,13,0.12);
+  border: 1px solid var(--border);
+}
+.hc-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: #fef9ec; border: 1px solid rgba(201,146,10,0.2);
+  padding: 0.3rem 0.8rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700; color: var(--gold);
+  letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.hc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; margin-bottom: 1.25rem;
+}
+.hc-service {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0.7rem 0.75rem; border-radius: 10px;
+  margin-bottom: 0.6rem; background: var(--bg);
+  font-size: 0.85rem; font-weight: 500; transition: all 0.2s; cursor: default;
+}
+.hc-service:hover { background: #fef9ec; transform: translateX(3px); }
+.hc-icon {
+  width: 32px; height: 32px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0;
+}
+.hc-footer {
+  margin-top: 1.25rem; padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.hc-location { font-size: 0.8rem; color: var(--muted); }
+.hc-open {
+  background: #d1fae5; color: #065f46;
+  padding: 0.2rem 0.7rem; border-radius: 999px;
+  font-size: 0.72rem; font-weight: 700;
+}
+
+/* floating badges */
+.float-badge {
+  position: absolute;
+  background: var(--white); border-radius: 12px;
+  padding: 0.6rem 1rem; box-shadow: 0 8px 24px rgba(13,13,13,0.1);
+  border: 1px solid var(--border); font-size: 0.8rem; font-weight: 600;
+  display: flex; align-items: center; gap: 6px;
+  animation: float 3s ease-in-out infinite;
+}
+.float-badge.fb1 { top: -16px; right: -10px; animation-delay: 0s; }
+.float-badge.fb2 { bottom: 40px; left: -30px; animation-delay: 1.5s; }
+
+/* ── SERVICES ── */
+#services { padding: 7rem 0; background: var(--ink); position: relative; overflow: hidden; }
+.services-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 0% 50%, rgba(201,146,10,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 100% 80%, rgba(201,146,10,0.05) 0%, transparent 55%);
+}
+.services-grid-bg {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,146,10,0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,146,10,0.06) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+#services .container { position: relative; z-index: 1; }
+#services .section-label { color: var(--gold2); }
+#services .section-label::before { background: var(--gold2); }
+#services .section-title { color: var(--white); }
+#services .section-sub { color: rgba(255,255,255,0.45); }
+
+.services-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; margin-top: 3rem;
+}
+.service-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 18px; padding: 2rem;
+  transition: all 0.3s; position: relative; overflow: hidden;
+}
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold2));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.3s;
+}
+.service-card:hover { background: rgba(255,255,255,0.07); transform: translateY(-6px); }
+.service-card:hover::before { transform: scaleX(1); }
+.sc-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: rgba(201,146,10,0.15); border: 1px solid rgba(201,146,10,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.25rem;
+}
+.sc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--white);
+  margin-bottom: 0.75rem;
+}
+.sc-desc { font-size: 0.875rem; line-height: 1.7; color: rgba(255,255,255,0.45); margin-bottom: 1.25rem; }
+.sc-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.sc-tag {
+  padding: 0.2rem 0.65rem; border-radius: 6px;
+  background: rgba(201,146,10,0.1); border: 1px solid rgba(201,146,10,0.15);
+  font-size: 0.7rem; font-weight: 600; color: var(--gold2);
+  letter-spacing: 0.04em;
+}
+
+/* ── ABOUT ── */
+#about { padding: 7rem 0; background: var(--bg); }
+.about-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+.about-left { animation: slideUp 0.6s ease both; }
+.about-visual {
+  position: relative;
+}
+.about-main-card {
+  background: var(--white); border-radius: 20px;
+  padding: 2.5rem; box-shadow: 0 20px 60px rgba(13,13,13,0.08);
+  border: 1px solid var(--border); position: relative;
+}
+.about-accent {
+  position: absolute; top: -16px; right: 24px;
+  background: var(--gold); color: var(--white);
+  padding: 0.4rem 1rem; border-radius: 8px;
+  font-size: 0.75rem; font-weight: 700; letter-spacing: 0.06em;
+}
+.about-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 900; margin-bottom: 0.5rem;
+}
+.about-tagline { font-size: 0.9rem; color: var(--gold); font-weight: 600; margin-bottom: 1.5rem; }
+.about-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0.65rem 0; border-bottom: 1px solid var(--border);
+  font-size: 0.875rem;
+}
+.about-row:last-child { border-bottom: none; }
+.about-row-icon { font-size: 1rem; width: 24px; text-align: center; }
+.about-row-label { color: var(--muted); font-size: 0.78rem; width: 80px; }
+.about-row-val { font-weight: 600; }
+.about-side-card {
+  position: absolute; bottom: -24px; right: -24px;
+  background: var(--gold); color: var(--white);
+  border-radius: 16px; padding: 1.5rem;
+  width: 160px; box-shadow: 0 12px 32px rgba(201,146,10,0.35);
+}
+.asc-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem; font-weight: 900; line-height: 1;
+}
+.asc-label { font-size: 0.78rem; font-weight: 600; opacity: 0.85; margin-top: 4px; }
+
+.about-features { margin-top: 2rem; }
+.about-feature {
+  display: flex; gap: 1rem; padding: 1.1rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.about-feature:last-child { border-bottom: none; }
+.af-icon {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: rgba(201,146,10,0.1); border: 1px solid rgba(201,146,10,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0; margin-top: 2px;
+}
+.af-title { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+.af-desc { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+/* ── TECHNOLOGIES ── */
+#tech { padding: 5rem 0; background: var(--cream); }
+.tech-scroll { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 2.5rem; }
+.tech-pill {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--border);
+  padding: 0.6rem 1.2rem; border-radius: 999px;
+  font-size: 0.85rem; font-weight: 600; transition: all 0.2s;
+  cursor: default;
+}
+.tech-pill:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-2px); }
+
+/* ── CONTACT ── */
+#contact { padding: 7rem 0; background: var(--bg); }
+.contact-layout { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4rem; align-items: start; }
+.contact-info-card {
+  background: var(--ink); border-radius: 20px; padding: 2.5rem;
+  color: var(--white); position: relative; overflow: hidden;
+}
+.cic-bg {
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 0% 100%, rgba(201,146,10,0.15) 0%, transparent 60%);
+}
+.cic-content { position: relative; z-index: 1; }
+.cic-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 900; margin-bottom: 0.5rem;
+}
+.cic-sub { font-size: 0.875rem; color: rgba(255,255,255,0.45); margin-bottom: 2rem; }
+.contact-item {
+  display: flex; gap: 1rem; padding: 1rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.contact-item:last-child { border-bottom: none; }
+.ci-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  background: rgba(201,146,10,0.15); border: 1px solid rgba(201,146,10,0.2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.ci-label { font-size: 0.72rem; color: rgba(255,255,255,0.4); font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+.ci-val { font-size: 0.9rem; font-weight: 600; margin-top: 2px; }
+.hours-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 1.5rem; }
+.hours-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 0.6rem 0.8rem; }
+.hours-day { font-size: 0.72rem; color: rgba(255,255,255,0.4); font-weight: 600; }
+.hours-time { font-size: 0.82rem; font-weight: 600; color: var(--gold2); }
+
+.contact-form-card {
+  background: var(--white); border-radius: 20px; padding: 2.5rem;
+  box-shadow: 0 12px 40px rgba(13,13,13,0.08); border: 1px solid var(--border);
+}
+.cf-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 700; margin-bottom: 0.35rem;
+}
+.cf-sub { font-size: 0.875rem; color: var(--muted); margin-bottom: 1.75rem; }
+.cf-group { margin-bottom: 1.1rem; }
+.cf-label { display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(13,13,13,0.65); margin-bottom: 0.4rem; }
+.cf-input, .cf-select, .cf-textarea {
+  width: 100%; padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border); border-radius: 10px;
+  font-size: 0.9rem; font-family: 'Outfit', sans-serif;
+  background: var(--bg); color: var(--ink);
+  transition: all 0.2s; outline: none;
+}
+.cf-input:focus, .cf-select:focus, .cf-textarea:focus {
+  border-color: var(--gold);
+  background: var(--white);
+  box-shadow: 0 0 0 3px rgba(201,146,10,0.1);
+}
+.cf-textarea { resize: vertical; min-height: 100px; }
+.cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.btn-submit {
+  width: 100%; padding: 0.9rem;
+  background: var(--gold); color: var(--white);
+  border: none; border-radius: 10px; font-size: 1rem; font-weight: 700;
+  cursor: pointer; font-family: 'Outfit', sans-serif; transition: all 0.2s;
+  margin-top: 0.5rem;
+}
+.btn-submit:hover { background: var(--deep); transform: translateY(-2px); }
+
+/* map placeholder */
+.map-wrap {
+  margin-top: 1.5rem; border-radius: 14px; overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.08); height: 160px;
+  background: rgba(255,255,255,0.03);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 6px;
+}
+.map-wrap p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+.map-wrap span { font-size: 1.5rem; }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep); color: rgba(255,255,255,0.4);
+  padding: 2.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 1rem;
+  font-size: 0.82rem;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem; font-weight: 700; color: var(--gold);
+}
+.footer-links { display: flex; gap: 1.5rem; }
+.footer-links a { color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; font-size: 0.82rem; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ── SHARED ── */
+.container { max-width: 1140px; margin: 0 auto; padding: 0 2.5rem; }
+.section-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--gold);
+  margin-bottom: 0.75rem;
+  display: flex; align-items: center; gap: 0.6rem;
+}
+.section-label::before { content: ''; display: block; width: 28px; height: 2px; background: var(--gold); }
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 2.8rem);
+  font-weight: 900; line-height: 1.1;
+  letter-spacing: -0.025em; margin-bottom: 0.85rem;
+}
+.section-sub { font-size: 1rem; color: var(--muted); max-width: 520px; line-height: 1.7; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 2rem; right: 2rem; z-index: 999;
+  background: var(--ink); color: var(--white);
+  padding: 1rem 1.5rem; border-radius: 12px;
+  font-size: 0.875rem; font-weight: 500;
+  box-shadow: 0 8px 32px rgba(13,13,13,0.2);
+  transform: translateY(100px); opacity: 0;
+  transition: all 0.35s ease;
+  display: flex; align-items: center; gap: 0.6rem;
+  border-left: 4px solid var(--gold);
+}
+.toast.show { transform: translateY(0); opacity: 1; }
+
+/* ── MOBILE NAV ── */
+.mobile-menu {
+  display: none; position: fixed; top: 68px; left: 0; right: 0;
+  background: var(--white); border-bottom: 1px solid var(--border);
+  padding: 1.5rem; z-index: 99; flex-direction: column; gap: 1rem;
+  box-shadow: 0 8px 24px rgba(13,13,13,0.1);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a { font-size: 1rem; font-weight: 500; color: var(--ink); text-decoration: none; padding: 0.5rem 0; }
+
+/* ── ANIMATIONS ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-8px); }
+}
+
+/* scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: all 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 960px) {
+  #home { grid-template-columns: 1fr; min-height: auto; }
+  .hero-right { display: none; }
+  .hero-left { padding: 4rem 2rem 3rem; }
+  .about-layout { grid-template-columns: 1fr; gap: 3rem; }
+  .about-visual { display: none; }
+  .contact-layout { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .nav-cta { display: none; }
+  .hamburger { display: flex; }
+}
+@media (max-width: 600px) {
+  .services-grid { grid-template-columns: 1fr; }
+  .cf-row { grid-template-columns: 1fr; }
+  .hero-stats { gap: 1.5rem; }
+  footer { flex-direction: column; text-align: center; }
+  .footer-links { flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="mainNav">
+  <div class="nav-logo">
+    <div class="nav-logo-mark">S1</div>
+    <div>
+      <div class="nav-logo-text">Standard 1</div>
+      <div class="nav-logo-sub">Project Center</div>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#tech">Technologies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Enquire Now</button>
+  <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home"     onclick="closeMenu()">Home</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#about"    onclick="closeMenu()">About Us</a>
+  <a href="#tech"     onclick="closeMenu()">Technologies</a>
+  <a href="#contact"  onclick="closeMenu()">Contact</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-dots"></div>
+
+  <div class="hero-left">
+    <div class="hero-tag">Coimbatore — 641019</div>
+    <h1 class="hero-h1">
+      Your Vision.<br>
+      <em>Our Expertise.</em><br>
+      Best Projects.
+    </h1>
+    <p class="hero-desc">
+      Standard 1 Project Center helps students build outstanding final year projects,
+      publish research papers, and gain the coding skills to launch their careers.
+    </p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-gold">Explore Services ↓</a>
+      <a href="#contact"  class="btn-ghost">📞 Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">200+</div>
+        <div class="stat-label">Projects Delivered</div>
+      </div>
+      <div>
+        <div class="stat-num">50+</div>
+        <div class="stat-label">IEEE Papers Published</div>
+      </div>
+      <div>
+        <div class="stat-num">2+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-card-stack">
+      <div class="hero-card-back"></div>
+      <div class="hero-card">
+        <div class="float-badge fb1">🏆 Top Rated Center</div>
+        <div class="float-badge fb2">⭐ 4.9 / 5 Rating</div>
+        <div class="hc-badge">✦ Our Services</div>
+        <div class="hc-title">What We Offer</div>
+        <div class="hc-service">
+          <div class="hc-icon" style="background:#fef9ec">🎓</div>
+          Final Year Projects
+        </div>
+        <div class="hc-service">
+          <div class="hc-icon" style="background:#f0fdf4">💻</div>
+          Coding Classes
+        </div>
+        <div class="hc-service">
+          <div class="hc-icon" style="background:#eff6ff">📋</div>
+          Project Guidance
+        </div>
+        <div class="hc-service">
+          <div class="hc-icon" style="background:#fdf4ff">📄</div>
+          IEEE & Journal Papers
+        </div>
+        <div class="hc-service">
+          <div class="hc-icon" style="background:#fff7ed">✍️</div>
+          Writing Works
+        </div>
+        <div class="hc-footer">
+          <span class="hc-location">📍 Coimbatore — 641019</span>
+          <span class="hc-open">Open Today</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="container">
+    <div class="section-label reveal">Our Services</div>
+    <h2 class="section-title reveal">Everything You Need<br>to <em style="font-style:italic;color:var(--gold2)">Succeed</em></h2>
+    <p class="section-sub reveal">From ideation to submission — we support students at every stage of their academic and professional journey.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card reveal">
+        <div class="sc-icon">🎓</div>
+        <div class="sc-title">Final Year Projects</div>
+        <div class="sc-desc">Complete end-to-end project development for BE, B.Tech, MCA, M.Tech and MBA students. Unique, innovative topics aligned with current industry trends.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">BE / B.Tech</span>
+          <span class="sc-tag">M.Tech</span>
+          <span class="sc-tag">MCA / MBA</span>
+          <span class="sc-tag">AI / ML</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="sc-icon">💻</div>
+        <div class="sc-title">Coding Classes</div>
+        <div class="sc-desc">Hands-on training in programming languages and modern frameworks. Beginner to advanced batches with personal attention and project-based learning.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Python</span>
+          <span class="sc-tag">Java</span>
+          <span class="sc-tag">Web Dev</span>
+          <span class="sc-tag">C / C++</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="sc-icon">📋</div>
+        <div class="sc-title">Project Guidance</div>
+        <div class="sc-desc">One-on-one mentoring and expert guidance throughout your project. We help you with topic selection, architecture, coding, testing, and final presentation.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Topic Selection</span>
+          <span class="sc-tag">Mentoring</span>
+          <span class="sc-tag">Review</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="sc-icon">📰</div>
+        <div class="sc-title">IEEE Paper Publication</div>
+        <div class="sc-desc">Professional support to write, format, and publish your research in reputed IEEE conferences and journals. High acceptance rate with our expert team.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">IEEE</span>
+          <span class="sc-tag">Scopus</span>
+          <span class="sc-tag">UGC Listed</span>
+          <span class="sc-tag">SCI</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="sc-icon">📚</div>
+        <div class="sc-title">Journal Papers</div>
+        <div class="sc-desc">Research paper writing and publication in national and international journals. We handle everything from abstract to references with proper formatting.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">National</span>
+          <span class="sc-tag">International</span>
+          <span class="sc-tag">Peer Reviewed</span>
+        </div>
+      </div>
+
+      <div class="service-card reveal">
+        <div class="sc-icon">✍️</div>
+        <div class="sc-title">Writing Works</div>
+        <div class="sc-desc">Technical writing services including thesis writing, documentation, synopsis, project reports, literature surveys and content writing for academic purposes.</div>
+        <div class="sc-tags">
+          <span class="sc-tag">Thesis</span>
+          <span class="sc-tag">Synopsis</span>
+          <span class="sc-tag">Documentation</span>
+          <span class="sc-tag">Reports</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-left">
+        <div class="section-label reveal">About Us</div>
+        <h2 class="section-title reveal">Coimbatore's Trusted<br><em style="font-style:italic;color:var(--gold)">Project Center</em></h2>
+        <p class="section-sub reveal" style="margin-bottom:2rem">
+          Standard 1 Project Center has been helping engineering and arts & science students
+          achieve academic excellence since our founding. Located in the heart of Coimbatore,
+          we combine deep technical knowledge with personal mentorship to deliver results
+          that make students stand out.
+        </p>
+
+        <div class="about-features reveal">
+          <div class="about-feature">
+            <div class="af-icon">🏅</div>
+            <div>
+              <div class="af-title">100% Original Work</div>
+              <div class="af-desc">Every project is built fresh and unique — no plagiarism, no copied code. Your project will be one of a kind.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="af-icon">⚡</div>
+            <div>
+              <div class="af-title">On-Time Delivery</div>
+              <div class="af-desc">We understand academic deadlines. All projects and papers are delivered on time, every time.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="af-icon">🤝</div>
+            <div>
+              <div class="af-title">Full Support Until Viva</div>
+              <div class="af-desc">Our support doesn't stop at delivery. We guide you through your viva voce and project review with confidence.</div>
+            </div>
+          </div>
+          <div class="about-feature">
+            <div class="af-icon">💰</div>
+            <div>
+              <div class="af-title">Affordable Pricing</div>
+              <div class="af-desc">Student-friendly pricing with no hidden costs. Quality work that fits your budget.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual reveal">
+        <div class="about-main-card">
+          <div class="about-accent">Est. Since 2016</div>
+          <div class="about-name">Standard 1</div>
+          <div class="about-tagline">Project Center — Coimbatore</div>
+          <div class="about-row">
+            <span class="about-row-icon">📍</span>
+            <span class="about-row-label">Location</span>
+            <span class="about-row-val">Coimbatore — 641019</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-icon">🎓</span>
+            <span class="about-row-label">Speciality</span>
+            <span class="about-row-val">Final Year Projects & Research</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-icon">💡</span>
+            <span class="about-row-label">Domains</span>
+            <span class="about-row-val">CS, IT, ECE, EEE, Mech, MBA</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-icon">📞</span>
+            <span class="about-row-label">Contact</span>
+            <span class="about-row-val">Available 7 Days a Week</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-icon">⏰</span>
+            <span class="about-row-label">Hours</span>
+            <span class="about-row-val">9:00 AM — 8:00 PM</span>
+          </div>
+        </div>
+        <div class="about-side-card">
+          <div class="asc-num">500+</div>
+          <div class="asc-label">Happy Students</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TECHNOLOGIES ── -->
+<section id="tech">
+  <div class="container">
+    <div style="text-align:center; margin-bottom:0.5rem">
+      <div class="section-label reveal" style="justify-content:center">Technologies We Work With</div>
+      <h2 class="section-title reveal" style="text-align:center">Our <em style="font-style:italic;color:var(--gold)">Tech Stack</em></h2>
+      <p class="section-sub reveal" style="margin:0 auto; text-align:center">Projects delivered across all major platforms, languages and frameworks</p>
+    </div>
+    <div class="tech-scroll reveal">
+      <div class="tech-pill">🐍 Python</div>
+      <div class="tech-pill">☕ Java</div>
+      <div class="tech-pill">🌐 HTML / CSS / JS</div>
+      <div class="tech-pill">⚛️ React</div>
+      <div class="tech-pill">🔥 Flask / Django</div>
+      <div class="tech-pill">🟢 Node.js</div>
+      <div class="tech-pill">🤖 Machine Learning</div>
+      <div class="tech-pill">🧠 Deep Learning</div>
+      <div class="tech-pill">🔗 Blockchain</div>
+      <div class="tech-pill">☁️ Cloud (AWS)</div>
+      <div class="tech-pill">📱 Android</div>
+      <div class="tech-pill">🗄️ MySQL / MongoDB</div>
+      <div class="tech-pill">🔒 Cybersecurity</div>
+      <div class="tech-pill">📊 Data Analytics</div>
+      <div class="tech-pill">🖼️ Image Processing</div>
+      <div class="tech-pill">💬 NLP</div>
+      <div class="tech-pill">⚙️ IoT</div>
+      <div class="tech-pill">📡 Networking</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label reveal">Get In Touch</div>
+    <h2 class="section-title reveal">Let's Work <em style="font-style:italic;color:var(--gold)">Together</em></h2>
+    <p class="section-sub reveal" style="margin-bottom:3rem">Have a project idea or need guidance? Reach out — we'll get back to you quickly.</p>
+
+    <div class="contact-layout">
+
+      <div class="contact-info-card reveal">
+        <div class="cic-bg"></div>
+        <div class="cic-content">
+          <div class="cic-title">Standard 1</div>
+          <div class="cic-sub">Project Center — Coimbatore</div>
+
+          <div class="contact-item">
+            <div class="ci-icon">📍</div>
+            <div>
+              <div class="ci-label">Address</div>
+              <div class="ci-val">Coimbatore — 641019<br>Tamil Nadu, India</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">📞</div>
+            <div>
+              <div class="ci-label">Phone / WhatsApp</div>
+              <div class="ci-val">+91 9025368562</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">✉️</div>
+            <div>
+              <div class="ci-label">Email</div>
+              <div class="ci-val">standard1projects@gmail.com</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="ci-icon">🌐</div>
+            <div>
+              <div class="ci-label">Available On</div>
+              <div class="ci-val">WhatsApp · Phone · Walk-in</div>
+            </div>
+          </div>
+
+          <div class="hours-grid">
+            <div class="hours-item">
+              <div class="hours-day">Mon – Fri</div>
+              <div class="hours-time">9 AM – 8 PM</div>
+            </div>
+            <div class="hours-item">
+              <div class="hours-day">Saturday</div>
+              <div class="hours-time">9 AM – 6 PM</div>
+            </div>
+            <div class="hours-item">
+              <div class="hours-day">Sunday</div>
+              <div class="hours-time">10 AM – 4 PM</div>
+            </div>
+            <div class="hours-item">
+              <div class="hours-day">Holidays</div>
+              <div class="hours-time">By Appointment</div>
+            </div>
+          </div>
+
+          <div class="map-wrap">
+            <span>🗺️</span>
+            <p>Coimbatore — 641019, Tamil Nadu</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-card reveal">
+        <div class="cf-title">Send an Enquiry</div>
+        <p class="cf-sub">Fill the form — we'll contact you within 24 hours.</p>
+
+        <div class="cf-row">
+          <div class="cf-group">
+            <label class="cf-label">Your Name</label>
+            <input class="cf-input" type="text" placeholder="Full name" id="cName">
+          </div>
+          <div class="cf-group">
+            <label class="cf-label">Phone / WhatsApp</label>
+            <input class="cf-input" type="tel" placeholder="9876543210" id="cPhone">
+          </div>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Email Address</label>
+          <input class="cf-input" type="email" placeholder="you@email.com" id="cEmail">
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Course / Department</label>
+          <select class="cf-select" id="cCourse">
+            <option value="">Select your course…</option>
+            <option>BE / B.Tech — CSE</option>
+            <option>BE / B.Tech — IT</option>
+            <option>BE / B.Tech — ECE</option>
+            <option>BE / B.Tech — EEE</option>
+            <option>BE / B.Tech — Mechanical</option>
+            <option>MCA</option>
+            <option>M.Tech / ME</option>
+            <option>MBA</option>
+            <option>BCA / B.Sc</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Service Required</label>
+          <select class="cf-select" id="cService">
+            <option value="">Select service…</option>
+            <option>Final Year Project</option>
+            <option>Coding Classes</option>
+            <option>Project Guidance & Support</option>
+            <option>IEEE Paper Publication</option>
+            <option>Journal Paper</option>
+            <option>Thesis / Writing Works</option>
+            <option>Multiple Services</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label class="cf-label">Message / Project Idea</label>
+          <textarea class="cf-textarea" placeholder="Tell us about your project idea, topic preference, or any questions you have…" id="cMessage"></textarea>
+        </div>
+        <button class="btn-submit" onclick="sendEnquiry()">Send Enquiry →</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div>
+    <div class="footer-logo">Standard 1 Project Center</div>
+    <div style="margin-top:4px; font-size:0.78rem">Coimbatore — 641019, Tamil Nadu &nbsp;|&nbsp; All Rights Reserved © 2026</div>
+  </div>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#tech">Technologies</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── NAV SCROLL ──
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('mainNav');
+  if (window.scrollY > 40) {
+    nav.style.boxShadow = '0 4px 24px rgba(13,13,13,0.08)';
+  } else {
+    nav.style.boxShadow = 'none';
+  }
+});
+
+// ── MOBILE MENU ──
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ── SCROLL REVEAL ──
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── CONTACT FORM ──
+function sendEnquiry() {
+  const name    = document.getElementById('cName').value.trim();
+  const phone   = document.getElementById('cPhone').value.trim();
+  const course  = document.getElementById('cCourse').value;
+  const service = document.getElementById('cService').value;
+
+  if (!name || !phone || !course || !service) {
+    showToast('⚠️ Please fill in all required fields.');
+    return;
+  }
+  if (!/^\d{10}$/.test(phone)) {
+    showToast('⚠️ Please enter a valid 10-digit phone number.');
+    return;
+  }
+
+  showToast('✅ Enquiry sent! We will contact you within 24 hours.');
+  document.getElementById('cName').value = '';
+  document.getElementById('cPhone').value = '';
+  document.getElementById('cEmail').value = '';
+  document.getElementById('cCourse').value = '';
+  document.getElementById('cService').value = '';
+  document.getElementById('cMessage').value = '';
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 4000);
+}
+</script>
+</body>
+</html>
